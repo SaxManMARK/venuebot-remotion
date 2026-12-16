@@ -1,4 +1,4 @@
-import {Composition} from "remotion";
+import {Composition, Still} from "remotion";
 import {Intro} from "./sections/Intro";
 import {ChapterCard} from "./sections/ChapterCard";
 import {StudioAI} from "./sections/StudioAI";
@@ -21,12 +21,14 @@ import {
 import {studioAiScenes} from "./data/studioAi";
 import {WebsiteClip} from "./sections/website/WebsiteClip";
 import {assistantClip} from "./data/websiteClips";
+import {AssistantThumbnail} from "./sections/website/AssistantThumbnail";
 import "./styles.css";
 
 export const Root = () => {
   return (
     <>
       {/* Website-look feature clips (Mark, 16 Dec 2026). */}
+      <Still id="Thumb-Assistant" component={AssistantThumbnail} width={1280} height={720} />
       <Composition
         id="Web-Assistant"
         component={WebsiteClip}
