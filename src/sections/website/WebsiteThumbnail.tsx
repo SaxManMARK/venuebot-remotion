@@ -218,4 +218,13 @@ export const thumbnails: Record<string, ThumbConfig> = {
     size: 100,
     proof: {kind: "chips", items: ["Email", "Social posts", "Landing pages", "Blogs", "Review requests"]},
   },
+  "Thumb-Channels": {
+    background: web.sky,
+    label: "Multi-Channel Engagement",
+    line1: "Every",
+    mark: "channel.",
+    sub: "One AI, in your venue's voice.",
+    size: 128,
+    proof: {kind: "chips", items: ["Text", "WhatsApp", "Website chat", "Facebook", "Instagram"]},
+  },
 };
