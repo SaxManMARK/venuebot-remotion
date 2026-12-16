@@ -4,12 +4,13 @@ export const studioAiScenes = {
   m1Sc: {
     id: "M1-SC",
     title: "Studio AI overview",
-    audio: "audio/studio-ai/m1-sc-transcript-tail.m4a",
+    // 2027 cut: "six AI-powered tools" (43.40-45.70) spliced out; Studio AI has seven modules.
+    audio: "audio/studio-ai/m1-sc-2027.m4a",
     proof: "proof/studio-ai/m1-sc-dashboard-venue-intelligence.mp4",
     proofClip: "proof/studio-ai/m1-sc-dashboard-venue-intelligence-proof-10s-3s.mp4",
     sourceStart: seconds(10),
-    contentDuration: seconds(53.4),
-    duration: introSplashDurationFrames + seconds(53.4),
+    contentDuration: seconds(51.1),
+    duration: introSplashDurationFrames + seconds(51.1),
   },
   m1Sd: {
     id: "M1-SD",

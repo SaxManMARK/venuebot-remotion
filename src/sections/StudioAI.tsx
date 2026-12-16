@@ -106,13 +106,15 @@ const intelligenceLayerCards = [
   ["Venue", "journey research"],
 ];
 
+// The seven Studio AI modules, named as in venuebot-website src/data/packages.ts (2027 offer).
 const tools = [
   {label: "Venue Intelligence", icon: "venue"},
   {label: "Brand Voice", icon: "voice"},
-  {label: "Nurture Sequences", icon: "nurture"},
-  {label: "Brochure Analyser", icon: "document"},
   {label: "Website Analyser", icon: "screen"},
+  {label: "Brochure Analyser", icon: "document"},
   {label: "Competitor Intelligence", icon: "market"},
+  {label: "Nurture Sequence Analyser", icon: "nurture"},
+  {label: "Nurture Sequence Optimisation", icon: "insight"},
 ];
 
 const intelligenceAreas = [
@@ -717,7 +719,7 @@ const ProductProof = ({start}: {start: number}) => {
   );
 };
 
-const SixTools = ({start}: {start: number}) => {
+const StudioTools = ({start}: {start: number}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const show = sceneOpacity(frame, start, scene.contentDuration);
@@ -731,7 +733,7 @@ const SixTools = ({start}: {start: number}) => {
       />
       <div className="studio-tools-grade" />
       <div className="studio-tools-copy">
-        <span>Six AI-powered tools</span>
+        <span>Studio AI · Seven modules</span>
         <strong style={{fontFamily: font.title}}>
           <HeadlineReveal from={start + seconds(0.5)}>One goal.</HeadlineReveal>
         </strong>
@@ -756,7 +758,6 @@ const SixTools = ({start}: {start: number}) => {
               }}
             >
               <StudioIcon name={tool.icon as IconName} />
-              <em>{String(index + 1).padStart(2, "0")}</em>
               <span>{tool.label}</span>
             </div>
           );
@@ -799,7 +800,7 @@ export const StudioAI = () => {
           <UnderstandingSequence start={seconds(23.7)} />
           <FiveAreasSequence start={seconds(31.1)} />
           <ProductProof start={seconds(35)} />
-          <SixTools start={seconds(43.6)} />
+          <StudioTools start={seconds(42.9)} />
 
           <div className="studio-ai-scene-code" style={{opacity: contentFrame >= 0 ? 0.8 : 0}}>
             M1-SC

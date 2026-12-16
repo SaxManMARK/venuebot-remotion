@@ -80,8 +80,10 @@ export const m1Sf: ModuleSectionConfig = {
   title: "Nurture Sequences",
   tagline: "Because the conversation should never stop.",
   audio: "audio/studio-ai/m1-sf-a-tail.m4a",
-  audioMore: [{src: "audio/studio-ai/m1-sf-b-tail.m4a", at: sfB}],
-  duration: 168,
+  audioMore: [{src: "audio/studio-ai/m1-sf-b-2027.m4a", at: sfB}],
+  // 2027 cut: the export sentence (Care CRM and third-party CRM names, B 73.0-87.85)
+  // is spliced out of part B, so everything after B 73.0 moves 14.85s earlier.
+  duration: 153.15,
   chapterUntil: 3.2,
   clips: [
     // -- Part A: the problem, the research, build vs audit, configuration --
@@ -110,10 +112,8 @@ export const m1Sf: ModuleSectionConfig = {
     // "Every email, SMS and WhatsApp message includes the strategy" (B 54.3-65.2)
     {src: "proof/studio-ai/m1-sf-strategy.mp4", at: sfB + 53.5, until: sfB + 65.5, zoom: 1},
     // "Never blindly trusting AI" (B 65.7-71.6)
-    {src: "proof/studio-ai/m1-sf-whyexists.mp4", at: sfB + 65.5, until: sfB + 73.5, zoom: 1},
-    // "Personalisation fields are mapped automatically... export" (B 73.9-86.3)
-    {src: "proof/studio-ai/m1-sf-fields.mp4", at: sfB + 73.5, until: sfB + 87, zoom: 1},
-    // (B 87-100: editorial closing stamp, no screen)
+    {src: "proof/studio-ai/m1-sf-whyexists.mp4", at: sfB + 65.5, until: sfB + 72.8, zoom: 1},
+    // (B 72.8-85.15: editorial closing stamp, no screen)
   ],
   spotlights: [
     // "We analysed wedding industry research..." (18.0-28.0) - pull the eye to
@@ -156,17 +156,6 @@ export const m1Sf: ModuleSectionConfig = {
         {label: "Your venue chosen", at: sfB + 35.84},
       ],
     },
-    {
-      // "...export your sequence into the VenueBot Care CRM, HubSpot, ActiveCampaign, MailChimp"
-      from: sfB + 79.6,
-      until: sfB + 87,
-      chips: [
-        {label: "VenueBot Care", at: sfB + 80.08},
-        {label: "HubSpot", at: sfB + 83.56},
-        {label: "ActiveCampaign", at: sfB + 84.36},
-        {label: "MailChimp", at: sfB + 85.62},
-      ],
-    },
   ],
   stamps: [
     {
@@ -189,12 +178,12 @@ export const m1Sf: ModuleSectionConfig = {
     },
     {
       // "...aren't always the most beautiful. They're usually the ones that stay in touch."
-      from: sfB + 87.6,
-      until: sfB + 99.4,
+      from: sfB + 72.75,
+      until: sfB + 84.55,
       mode: "full",
       lines: [
-        {text: "Not always the most beautiful.", at: sfB + 92.4, variant: "serif-italic"},
-        {text: "The ones that stay in touch.", at: sfB + 95.8, variant: "serif"},
+        {text: "Not always the most beautiful.", at: sfB + 77.55, variant: "serif-italic"},
+        {text: "The ones that stay in touch.", at: sfB + 80.95, variant: "serif"},
       ],
     },
   ],
@@ -464,22 +453,24 @@ export const m1Sh: ModuleSectionConfig = {
       until: 181.6,
       mode: "full",
       lines: [
-        {text: "Next: Competitor Intel.", at: 172.6, variant: "serif"},
+        {text: "Next: Competitor Intelligence.", at: 172.6, variant: "serif"},
         {text: "Where does your venue really stand?", at: 175.8, variant: "caps"},
       ],
     },
   ],
 };
 
-// M1-SI Competitor Intel - the VO also carries the M1-SJ end card ("the
-// intelligence behind every booking") and the T1 transition into Convert.
+// M1-SI Competitor Intelligence - the VO also carries the M1-SJ end card ("the
+// intelligence behind every booking"). The 2027 cut drops the T1 transition.
 export const m1Si: ModuleSectionConfig = {
   id: "M1-SI",
   moduleNumber: "06",
-  title: "Competitor Intel",
+  title: "Competitor Intelligence",
   tagline: "Stop making marketing decisions in the dark.",
-  audio: "audio/studio-ai/m1-si-transcript-tail.m4a",
-  duration: 141,
+  audio: "audio/studio-ai/m1-si-2027.m4a",
+  // 2027 cut: VO stops at 122.0 (end of the end-card line); the T1 hand-off
+  // into the retired Convert film is gone. 122-131 is a silent call to action.
+  duration: 131,
   chapterUntil: 3.0,
   clips: [
     // (0-14.2: editorial open - shortlist / in the dark)
@@ -499,7 +490,7 @@ export const m1Si: ModuleSectionConfig = {
     {src: "proof/studio-ai/m1-si-gap.mp4", at: 82.0, until: 95.0, zoom: 1},
     // "practical recommendations your team can actually implement" (95.7-105.8)
     {src: "proof/studio-ai/m1-si-recs.mp4", at: 95.0, until: 106.5, zoom: 1},
-    // (106.5-141: editorial - not copying / end card / T1 into Convert)
+    // (106.5-131: editorial - not copying / end card / call to action)
   ],
   chipGroups: [
     {
@@ -588,25 +579,15 @@ export const m1Si: ModuleSectionConfig = {
       lines: [{text: "The intelligence behind every booking", at: 118.5, variant: "caps"}],
     },
     {
-      // T1: "website performance, competitive positioning and enquiry conversion data" (122.2-131.1)
+      // 2027 call to action (silent): the offer and the Enquiry Review.
       from: 122.0,
-      until: 132.4,
+      until: 131.0,
       mode: "full",
+      logo: "brand/venuebot-logo-agave.png",
       lines: [
-        {text: "Performance. Positioning. Conversion.", at: 123.86, variant: "caps"},
-        {text: "The complete picture.", at: 128.6, variant: "serif"},
-      ],
-    },
-    {
-      // T1: "Seeing the gap is only half the job. Closing it is where Convert comes in." (133.1-138.4)
-      from: 132.4,
-      until: 140.6,
-      mode: "full",
-      lines: [
-        {text: "Seeing the gap is half the job.", at: 133.4, variant: "serif"},
-        {text: "Closing it is where", at: 136.2, variant: "serif-italic"},
-        {text: "VenueBot Convert", at: 137.3, image: "brand/venuebot-convert-logo.png", imageWidth: 832},
-        {text: "comes in.", at: 137.8, variant: "serif-italic"},
+        {text: "Included free with CRM Unlimited.", at: 122.9, variant: "serif-italic"},
+        {text: "Book an Enquiry Review", at: 124.3, variant: "caps", space: 56},
+        {text: "venuebot.io/book-a-demo", at: 125.5, variant: "serif-italic", space: 18},
       ],
     },
   ],

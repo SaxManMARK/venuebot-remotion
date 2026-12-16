@@ -50,6 +50,8 @@ export type StampLine = {
   /** Render this line as an image (staticFile path) instead of text, e.g. a wordmark. */
   image?: string;
   imageWidth?: number;
+  /** Extra space above this line, in px (e.g. to separate a call to action). */
+  space?: number;
 };
 
 export type Stamp = {
@@ -258,6 +260,7 @@ const StampOverlay = ({stamp}: {stamp: Stamp}) => {
             key={line.text}
             style={{
               ...lineStyle[line.variant ?? "serif"],
+              ...(line.space ? {marginTop: line.space} : {}),
               opacity: pop,
               transform: `translateY(${(1 - pop) * 30}px)`,
             }}

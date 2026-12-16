@@ -8,8 +8,8 @@ import {StudioAIVenueIntelligence} from "./StudioAIVenueIntelligence";
 import {StudioModuleSection} from "./StudioModuleSection";
 
 // Video 2: Studio AI - the full continuous film.
-// Splash + M1-SC overview, then modules 01-06, ending on the M1-SJ end card
-// and the T1 hand-off into Convert. Roughly 13.5 minutes.
+// 2027 cut: splash + M1-SC overview, then modules 01-06, ending on the M1-SJ
+// end card and a Book an Enquiry Review call to action. About 13 minutes.
 export const studioAiFullDuration =
   studioAiScenes.m1Sc.duration +
   studioAiScenes.m1Sd.duration +
