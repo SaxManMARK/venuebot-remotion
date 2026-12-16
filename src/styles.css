@@ -5400,6 +5400,7 @@ body {
 
 .studio-source-grid {
   gap: 22px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .studio-source-card {

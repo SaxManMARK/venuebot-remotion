@@ -89,14 +89,14 @@ const sparkStyle = (frame: number, progress: number, cardStart: number) => ({
   ["--card-sweep" as string]: `${cardSweep(frame, cardStart)}%`,
 });
 
+// 2027 cut: Salesforce and HubSpot removed (Mark, 16 Dec 2026); VO spliced 16.33-18.44,
+// so every cue after 18.44s in this file sits 2.11s earlier than in the original.
 const sources = [
   {label: "Bridebook", logo: "logos/research-sources/bridebook.svg", note: "Couple planning", at: 14.5},
   {label: "Hitched", logo: "logos/research-sources/hitched.svg", note: "Venue search", at: 15.5},
   {label: "Google", logo: "logos/research-sources/google.svg", note: "Search intent", at: 15.8},
-  {label: "Salesforce", logo: "logos/research-sources/salesforce-official.png", note: "Conversion data", at: 16.6},
-  {label: "HubSpot", logo: "logos/research-sources/hubspot.png", note: "Nurture practice", at: 17.8},
-  {label: "Harvard Business Review", logo: "logos/research-sources/harvard-business-review-official.png", note: "Decision science", at: 18.9},
-  {label: "VenueBot", logo: "logos/research-sources/venuebot-logo.png", note: "Venue benchmarks", at: 20.3},
+  {label: "Harvard Business Review", logo: "logos/research-sources/harvard-business-review-official.png", note: "Decision science", at: 16.79},
+  {label: "VenueBot", logo: "logos/research-sources/venuebot-logo.png", note: "Venue benchmarks", at: 18.19},
 ];
 
 const intelligenceLayerCards = [
@@ -476,7 +476,7 @@ const KnowledgeThread = ({start, proofStart}: {start: number; proofStart: number
 const ResearchFoundation = ({start}: {start: number}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const show = sceneOpacity(frame, start, seconds(23.2));
+  const show = sceneOpacity(frame, start, seconds(21.09));
   const line = reveal(frame, seconds(13.4), seconds(3.2));
   const countProgress = interpolate(frame, [start + seconds(0.5), start + seconds(2.4)], [0, 1], {
     ...clamp,
@@ -530,7 +530,7 @@ const ResearchFoundation = ({start}: {start: number}) => {
 const UnderstandingSequence = ({start}: {start: number}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const show = sceneOpacity(frame, start, seconds(31.4));
+  const show = sceneOpacity(frame, start, seconds(29.29));
   const journeyIcons: IconName[] = ["search", "venue", "document", "behaviour", "insight"];
 
   return (
@@ -588,7 +588,7 @@ const UnderstandingSequence = ({start}: {start: number}) => {
 const FiveAreasSequence = ({start}: {start: number}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const show = sceneOpacity(frame, start, seconds(35.8));
+  const show = sceneOpacity(frame, start, seconds(33.69));
 
   return (
     <div className="studio-five-slide" style={{opacity: show}}>
@@ -634,11 +634,11 @@ const FiveAreasSequence = ({start}: {start: number}) => {
 
 const ProductProof = ({start}: {start: number}) => {
   const frame = useCurrentFrame();
-  const proofVideoStart = seconds(40.6);
-  const proofVideoEnd = seconds(43.6);
+  const proofVideoStart = seconds(38.49);
+  const proofVideoEnd = seconds(41.49);
   const videoIn = reveal(frame, proofVideoStart, seconds(0.45));
   const videoOut = interpolate(frame, [proofVideoEnd - seconds(0.35), proofVideoEnd], [1, 0], clamp);
-  const show = sceneOpacity(frame, start, seconds(44.2));
+  const show = sceneOpacity(frame, start, seconds(42.09));
 
   return (
     <div className="studio-proof-scene" style={{opacity: show}}>
@@ -680,7 +680,7 @@ const ProductProof = ({start}: {start: number}) => {
       <EditorialHeadline
         className="studio-copy-proof"
         kicker="Studio AI analyses"
-        start={seconds(39)}
+        start={seconds(36.89)}
         title="The research becomes a working system."
       />
       <div className="studio-proof-panel">
@@ -709,7 +709,7 @@ const ProductProof = ({start}: {start: number}) => {
         {["First impression", "First enquiry", "Booked tour"].map((step, index) => (
           <span
             key={step}
-            style={{opacity: reveal(frame, seconds(37.9 + index * 0.42), seconds(0.45))}}
+            style={{opacity: reveal(frame, seconds(35.79 + index * 0.42), seconds(0.45))}}
           >
             {step}
           </span>
@@ -793,14 +793,14 @@ export const StudioAI = () => {
           />
           <div className="studio-ai-hero-grade" />
           <LightMotes />
-          <KnowledgeThread proofStart={seconds(31)} start={seconds(0.7)} />
+          <KnowledgeThread proofStart={seconds(28.89)} start={seconds(0.7)} />
 
           <IntelligenceLayer start={seconds(0)} />
           <ResearchFoundation start={seconds(10.4)} />
-          <UnderstandingSequence start={seconds(23.7)} />
-          <FiveAreasSequence start={seconds(31.1)} />
-          <ProductProof start={seconds(35)} />
-          <StudioTools start={seconds(42.9)} />
+          <UnderstandingSequence start={seconds(21.59)} />
+          <FiveAreasSequence start={seconds(28.99)} />
+          <ProductProof start={seconds(32.89)} />
+          <StudioTools start={seconds(41.1)} />
 
           <div className="studio-ai-scene-code" style={{opacity: contentFrame >= 0 ? 0.8 : 0}}>
             M1-SC
