@@ -19,11 +19,23 @@ import {
   videoWidth,
 } from "./data/video";
 import {studioAiScenes} from "./data/studioAi";
+import {WebsiteClip} from "./sections/website/WebsiteClip";
+import {assistantClip} from "./data/websiteClips";
 import "./styles.css";
 
 export const Root = () => {
   return (
     <>
+      {/* Website-look feature clips (Mark, 16 Dec 2026). */}
+      <Composition
+        id="Web-Assistant"
+        component={WebsiteClip}
+        durationInFrames={seconds(assistantClip.duration)}
+        fps={videoFps}
+        width={videoWidth}
+        height={videoHeight}
+        defaultProps={{config: assistantClip}}
+      />
       <Composition
         id="VenueBotIntro"
         component={Intro}
