@@ -21,6 +21,7 @@ import {
 import {studioAiScenes} from "./data/studioAi";
 import {WebsiteClip} from "./sections/website/WebsiteClip";
 import {assistantClip} from "./data/websiteClips";
+import {repurposedClips} from "./data/websiteRepurposed";
 import {AssistantThumbnail} from "./sections/website/AssistantThumbnail";
 import "./styles.css";
 
@@ -38,6 +39,18 @@ export const Root = () => {
         height={videoHeight}
         defaultProps={{config: assistantClip}}
       />
+      {repurposedClips.map((clip) => (
+        <Composition
+          key={clip.id}
+          id={clip.id}
+          component={WebsiteClip}
+          durationInFrames={seconds(clip.duration)}
+          fps={videoFps}
+          width={videoWidth}
+          height={videoHeight}
+          defaultProps={{config: clip}}
+        />
+      ))}
       <Composition
         id="VenueBotIntro"
         component={Intro}
