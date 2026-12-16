@@ -1,3 +1,4 @@
+import {WebsiteThumbnail, thumbnails} from "./sections/website/WebsiteThumbnail";
 import {Composition, Still} from "remotion";
 import {Intro} from "./sections/Intro";
 import {ChapterCard} from "./sections/ChapterCard";
@@ -30,6 +31,9 @@ export const Root = () => {
     <>
       {/* Website-look feature clips (Mark, 16 Dec 2026). */}
       <Still id="Thumb-Assistant" component={AssistantThumbnail} width={1280} height={720} />
+      {Object.entries(thumbnails).map(([id, config]) => (
+        <Still key={id} id={id} component={WebsiteThumbnail} width={1280} height={720} defaultProps={{config}} />
+      ))}
       <Composition
         id="Web-Assistant"
         component={WebsiteClip}
