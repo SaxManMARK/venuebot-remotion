@@ -1,0 +1,294 @@
+/*
+ * The venuebot.io 2027 look for the Studio AI film (Mark, 17 December 2026: "option a").
+ * Source of truth: venuebot-website CLAUDE.md, "Design". White ground, citron tint panel
+ * (Studio AI's colour), ink type, Archivo heavy headings, Instrument Serif italic for the
+ * editorial lines, DM Mono uppercase labels, hot pink only on the button.
+ * Loads after styles.css and the generated styles-2027.css.
+ */
+
+.look-2027 {
+  --vb-title-face: "VB Archivo";
+  --vb-body-face: "VB Archivo";
+  --vb-lead-face: "VB Instrument Serif";
+  --vb-mono-face: "VB DM Mono";
+  --vb-ground: #ffffff;
+  --porcelain: #ffffff;
+  --cream: #ffffff;
+  --plum: #17131f;
+  --deep-plum: #17131f;
+  --ink: #17131f;
+  --ink-soft: rgba(23, 19, 31, 0.78);
+  --mauve: #3b3745;
+  --rose: #6e6979;
+  --peach: #d8f34a;
+  --agave: #17131f;
+  --sage: #6e6979;
+  --blush: #f3fad0;
+  --line-web: rgba(23, 19, 31, 0.1);
+  font-family: "VB Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+}
+
+/* Headings: Archivo heavy, wide, tight. */
+.look-2027 h1,
+.look-2027 .studio-sd-stamp strong,
+.look-2027 .studio-sd-closing,
+.look-2027 .studio-tools-copy strong,
+.look-2027 .studio-knowledge-title strong,
+.look-2027 .studio-five-slide-copy strong,
+.look-2027 .studio-research-number strong,
+.look-2027 .studio-intelligence-stat-card strong {
+  font-stretch: 110%;
+  letter-spacing: -0.035em;
+}
+
+/* Instrument Serif has one weight; never let the browser fake a bold. */
+.look-2027 [style*="italic"] {
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* The scene code was a production label; it never belongs in a published film. */
+.look-2027 .studio-ai-scene-code {
+  display: none;
+}
+
+/* ---- Module sections ---- */
+
+.look-2027 .studio-sd-stage {
+  background: #ffffff;
+}
+
+.look-2027 .studio-sd-plate,
+.look-2027 .studio-light-motes {
+  display: none;
+}
+
+/* A citron tint panel behind the recordings, like the site's tint bands. */
+.look-2027 .studio-sd-grade {
+  inset: 78px 48px 44px;
+  border-radius: 28px;
+  background: #f3fad0;
+}
+
+.look-2027 .studio-sd-header {
+  left: 64px;
+  top: 30px;
+  gap: 14px;
+}
+
+.look-2027 .studio-sd-header span,
+.look-2027 .studio-sd-header strong {
+  font-family: "VB DM Mono", monospace;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.look-2027 .studio-sd-header span {
+  color: #6e6979;
+}
+
+.look-2027 .studio-sd-header strong {
+  color: #17131f;
+}
+
+.look-2027 .studio-sd-screen {
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 34px 80px rgba(96, 112, 20, 0.2), 0 8px 22px rgba(23, 19, 31, 0.08);
+}
+
+.look-2027 .studio-sd-screen-ring {
+  border-radius: 24px;
+  box-shadow: inset 0 0 0 1px rgba(23, 19, 31, 0.06);
+}
+
+/* Chapter cards: white, mono label, Archivo title, Instrument Serif line under a citron bar. */
+.look-2027 .studio-sd-chapter {
+  background: #ffffff;
+}
+
+.look-2027 .studio-sd-chapter-kicker {
+  font-family: "VB DM Mono", monospace;
+  color: #6e6979;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.look-2027 .studio-sd-chapter h1 {
+  margin-top: 28px;
+  color: #17131f;
+  font-size: 132px;
+  font-weight: 850;
+  line-height: 1;
+}
+
+.look-2027 .studio-sd-chapter-rule {
+  width: 220px;
+  height: 10px;
+  margin-top: 38px;
+  border-radius: 999px;
+  background: #d8f34a;
+}
+
+.look-2027 .studio-sd-chapter p {
+  margin-top: 34px;
+  font-family: "VB Instrument Serif", Georgia, serif;
+  font-style: italic;
+  color: #3b3745;
+  font-size: 50px;
+  font-weight: 400;
+}
+
+/* Editorial lines: on white, no wash. */
+.look-2027 .studio-sd-stamp {
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.look-2027 .studio-sd-stamp strong {
+  color: #17131f;
+  font-weight: 850;
+}
+
+/* Chips: the site's secondary button, ink pill with white text. */
+.look-2027 .studio-sd-chips span {
+  border: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: "VB Archivo", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  background-color: #17131f;
+}
+
+.look-2027 .studio-sd-closing {
+  color: #17131f;
+  font-family: "VB Archivo", sans-serif;
+  font-weight: 850;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 18px 44px rgba(23, 19, 31, 0.1);
+}
+
+.look-2027 .studio-spotlight {
+  border-radius: 18px;
+}
+
+/* ---- Overview (M1-SC) ---- */
+
+.look-2027 .studio-intelligence-stat-card,
+.look-2027 .studio-source-card,
+.look-2027 .studio-area-card,
+.look-2027 .studio-tool-card,
+.look-2027 .studio-proof-card,
+.look-2027 .studio-knowledge-node {
+  border: 0;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 18px 44px rgba(23, 19, 31, 0.1);
+}
+
+.look-2027 .studio-intelligence-stat-card span,
+.look-2027 .studio-source-card span,
+.look-2027 .studio-area-card span,
+.look-2027 .studio-tool-card span,
+.look-2027 .studio-proof-card span,
+.look-2027 .studio-journey-mini span,
+.look-2027 .studio-research-number span,
+.look-2027 .studio-proof-callouts span {
+  font-family: "VB DM Mono", monospace;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #6e6979;
+}
+
+.look-2027 .studio-tool-card span {
+  color: #17131f;
+}
+
+.look-2027 .studio-tools-copy span {
+  font-family: "VB Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.look-2027 .studio-journey-mini span {
+  border: 0;
+  background: #17131f;
+  color: #ffffff;
+}
+
+/* Archivo at 110% width runs wider than Playfair: scale the overview headlines to keep their line breaks. */
+.look-2027 .studio-intelligence-copy {
+  width: 780px;
+}
+
+.look-2027 .studio-intelligence-copy h1 {
+  font-size: 64px;
+  line-height: 1;
+}
+
+.look-2027 .studio-copy h1 {
+  font-size: 74px;
+  line-height: 1.02;
+}
+
+.look-2027 .studio-copy-proof {
+  width: 600px;
+}
+
+.look-2027 .studio-copy-proof h1 {
+  font-size: 48px;
+  line-height: 1.04;
+}
+
+.look-2027 .studio-knowledge-title strong {
+  font-size: 48px;
+  line-height: 1.04;
+}
+
+.look-2027 .studio-five-slide-copy strong {
+  font-size: 54px;
+  line-height: 1.04;
+}
+
+.look-2027 .studio-tools-copy strong {
+  font-size: 78px;
+  line-height: 1;
+}
+
+/* The planning-table photo reads as a grey veil once washed white: these scenes sit on the white ground instead. */
+.look-2027 .studio-proof-context-plate,
+.look-2027 .studio-tools-scene > img,
+.look-2027 .studio-tools-grade {
+  display: none;
+}
+
+.look-2027 .studio-tools-scene,
+.look-2027 .studio-proof-scene {
+  background: #ffffff;
+}
+
+.look-2027 .studio-five-context-plate {
+  display: none;
+}
+
+.look-2027 .studio-understanding-sequence,
+.look-2027 .studio-five-slide {
+  background: #ffffff;
+}
+
+/* Small labels above overview headings: DM Mono, small-print grey (citron is unreadable on white). */
+.look-2027 .studio-copy span,
+.look-2027 .studio-knowledge-title span,
+.look-2027 .studio-five-slide-copy span,
+.look-2027 .studio-copy-proof span {
+  font-family: "VB DM Mono", monospace;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #6e6979;
+}

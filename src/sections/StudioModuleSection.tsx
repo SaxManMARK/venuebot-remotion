@@ -10,7 +10,8 @@ import {
 } from "remotion";
 import type {CSSProperties} from "react";
 import {seconds} from "../data/video";
-import {font, palette} from "../theme";
+import {font, ground} from "../theme";
+import {useWebsiteFonts} from "./website/fonts";
 import {HeadlineReveal, LightMotes, drift, reveal} from "./StudioAI";
 import {beatRenderers} from "./ConvertBeats";
 import {careBeatRenderers} from "./CareBeats";
@@ -46,7 +47,7 @@ export type StampLine = {
   text: string;
   at: number;
   /** Typographic voice for editorial variety. */
-  variant?: "serif" | "serif-italic" | "caps" | "thin-caps" | "display";
+  variant?: "serif" | "serif-italic" | "caps" | "thin-caps" | "display" | "button" | "chip" | "mono";
   /** Render this line as an image (staticFile path) instead of text, e.g. a wordmark. */
   image?: string;
   imageWidth?: number;
@@ -120,6 +121,8 @@ export type ModuleSectionConfig = {
   audioMore?: {src: string; at: number}[];
   /** Total section length in seconds (VO + clean tail). */
   duration: number;
+  /** Visual look: "2027" applies the venuebot.io style (styles-2027*.css). Default is the June 2026 look. */
+  look?: "2027";
   /** When the chapter overlay finishes fading and the recording owns the frame. */
   chapterUntil: number;
   clips: ModuleClip[];
@@ -138,11 +141,36 @@ const crossfade = 0.45;
 
 const lineStyle: Record<NonNullable<StampLine["variant"]>, CSSProperties> = {
   serif: {fontFamily: font.title, fontWeight: 800},
-  "serif-italic": {fontFamily: font.title, fontWeight: 700, fontStyle: "italic"},
+  "serif-italic": {fontFamily: font.lead, fontWeight: 700, fontStyle: "italic"},
   caps: {fontFamily: font.body, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.14em", fontSize: "54px"},
   "thin-caps": {fontFamily: font.body, fontWeight: 300, textTransform: "uppercase", letterSpacing: "0.3em", fontSize: "50px"},
   // Oversized stat punch, e.g. "30-50%"
   display: {fontFamily: font.title, fontWeight: 900, fontSize: "190px", letterSpacing: "-0.045em"},
+  // 2027 look: the site's primary button (hot pink pill, ink text).
+  button: {
+    fontFamily: font.body,
+    fontWeight: 800,
+    fontSize: "48px",
+    letterSpacing: "-0.01em",
+    color: "#17131F",
+    background: "#FF62BC",
+    padding: "26px 64px",
+    borderRadius: "999px",
+    boxShadow: "0 18px 48px rgba(255, 98, 188, 0.38)",
+  },
+  // 2027 look: the site's citron "Free with CRM Unlimited" chip.
+  chip: {
+    fontFamily: font.mono,
+    fontWeight: 500,
+    fontSize: "26px",
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    color: "#17131F",
+    background: "#D8F34A",
+    padding: "12px 26px",
+    borderRadius: "999px",
+  },
+  mono: {fontFamily: font.mono, fontWeight: 500, fontSize: "30px", letterSpacing: "0.06em", color: "#3B3745"},
 };
 
 const SpotlightOverlay = ({spot}: {spot: Spotlight}) => {
@@ -349,6 +377,7 @@ const ClipLayer = ({clip, clips, frame}: {clip: ModuleClip; clips: ModuleClip[];
 
 export const StudioModuleSection = ({config}: {config: ModuleSectionConfig}) => {
   const frame = useCurrentFrame();
+  useWebsiteFonts();
 
   const screenClips = config.clips.filter((clip) => clip.mode !== "phone");
   const phoneClips = config.clips.filter((clip) => clip.mode === "phone");
@@ -360,7 +389,7 @@ export const StudioModuleSection = ({config}: {config: ModuleSectionConfig}) => 
     : 0;
 
   return (
-    <AbsoluteFill style={{backgroundColor: palette.porcelain}}>
+    <AbsoluteFill className={config.look ? `look-${config.look}` : undefined} style={{backgroundColor: ground}}>
       <Audio src={staticFile(config.audio)} />
       {(config.audioMore ?? []).map((extra) => (
         <Sequence from={seconds(extra.at)} key={extra.src}>
@@ -383,7 +412,7 @@ export const StudioModuleSection = ({config}: {config: ModuleSectionConfig}) => 
         <div className="studio-sd-header" style={{opacity: reveal(frame, seconds(config.chapterUntil))}}>
           <span>{config.product ?? "Studio AI"}</span>
           <strong>
-            {config.moduleNumber} — {config.title}
+            {config.moduleNumber} · {config.title}
           </strong>
         </div>
 

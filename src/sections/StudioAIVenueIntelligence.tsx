@@ -9,7 +9,8 @@ import {
   useCurrentFrame,
 } from "remotion";
 import {seconds} from "../data/video";
-import {font, palette} from "../theme";
+import {font, ground} from "../theme";
+import {useWebsiteFonts} from "./website/fonts";
 import {HeadlineReveal, LightMotes, drift, reveal} from "./StudioAI";
 
 const clamp = {
@@ -110,7 +111,7 @@ const ModuleChapter = () => {
       </h1>
       <div className="studio-sd-chapter-rule" style={{transform: `scaleX(${rule})`}} />
       <p style={{opacity: reveal(frame, seconds(1.3))}}>
-        A digital blueprint of your venue — and the couples it's for.
+        A digital blueprint of your venue, and the couples it's for.
       </p>
     </AbsoluteFill>
   );
@@ -118,6 +119,7 @@ const ModuleChapter = () => {
 
 export const StudioAIVenueIntelligence = () => {
   const frame = useCurrentFrame();
+  useWebsiteFonts();
 
   // "Added once, used everywhere." lands as an editorial stamp over the approved profile.
   const stampOnce = reveal(frame, seconds(26.9), seconds(0.5));
@@ -132,7 +134,7 @@ export const StudioAIVenueIntelligence = () => {
   const closingOpacity = interpolate(frame, [seconds(36.9), seconds(37.4)], [0, 1], clamp);
 
   return (
-    <AbsoluteFill style={{backgroundColor: palette.porcelain}}>
+    <AbsoluteFill className="look-2027" style={{backgroundColor: ground}}>
       <Audio src={staticFile("audio/studio-ai/m1-sd-transcript-tail.m4a")} />
 
       <AbsoluteFill className="studio-sd-stage">
@@ -149,7 +151,7 @@ export const StudioAIVenueIntelligence = () => {
 
         <div className="studio-sd-header" style={{opacity: reveal(frame, seconds(4.1))}}>
           <span>Studio AI</span>
-          <strong>01 — Venue Intelligence</strong>
+          <strong>01 · Venue Intelligence</strong>
         </div>
 
         <div className="studio-sd-screen">
@@ -202,7 +204,7 @@ export const StudioAIVenueIntelligence = () => {
 
         <div className="studio-sd-closing" style={{opacity: closingOpacity}}>
           <HeadlineReveal from={seconds(37.2)}>
-            Tailored to your venue — and the couples you want more of.
+            Tailored to your venue, and the couples you want more of.
           </HeadlineReveal>
         </div>
 

@@ -16,7 +16,8 @@ import {PremiumBackground} from "../components/Background";
 import {VenueBotSplash} from "../components/VenueBotSplash";
 import {introSplashDurationFrames, seconds} from "../data/video";
 import {studioAiScenes} from "../data/studioAi";
-import {font, palette} from "../theme";
+import {font, ground, palette} from "../theme";
+import {useWebsiteFonts} from "./website/fonts";
 
 const scene = studioAiScenes.m1Sc;
 const contentStart = introSplashDurationFrames;
@@ -769,10 +770,11 @@ const StudioTools = ({start}: {start: number}) => {
 
 export const StudioAI = () => {
   const frame = useCurrentFrame();
+  useWebsiteFonts();
   const contentFrame = frame - contentStart;
 
   return (
-    <AbsoluteFill style={{backgroundColor: palette.porcelain, color: palette.cream}}>
+    <AbsoluteFill className="look-2027" style={{backgroundColor: ground, color: palette.cream}}>
       <PremiumBackground />
       <Sequence from={0} durationInFrames={contentStart}>
         <VenueBotSplash showStudioAi />

@@ -2,7 +2,7 @@ import {AbsoluteFill, Series} from "remotion";
 import {seconds} from "../data/video";
 import {studioAiScenes} from "../data/studioAi";
 import {m1Se, m1Sf, m1Sg, m1Sh, m1Si} from "../data/studioAiSections";
-import {palette} from "../theme";
+import {ground} from "../theme";
 import {StudioAI} from "./StudioAI";
 import {StudioAIVenueIntelligence} from "./StudioAIVenueIntelligence";
 import {StudioModuleSection} from "./StudioModuleSection";
@@ -21,7 +21,7 @@ export const studioAiFullDuration =
 
 export const StudioAIFull = () => {
   return (
-    <AbsoluteFill style={{backgroundColor: palette.porcelain}}>
+    <AbsoluteFill className="look-2027" style={{backgroundColor: ground}}>
       <Series>
         <Series.Sequence durationInFrames={studioAiScenes.m1Sc.duration}>
           <StudioAI />

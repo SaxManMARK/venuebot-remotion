@@ -20,6 +20,8 @@ import {
 } from "./data/video";
 import {studioAiScenes} from "./data/studioAi";
 import "./styles.css";
+import "./styles-2027.css";
+import "./styles-2027-overrides.css";
 
 export const Root = () => {
   return (

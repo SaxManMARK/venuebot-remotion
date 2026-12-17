@@ -4,6 +4,7 @@ import type {ModuleSectionConfig} from "../sections/StudioModuleSection";
 // VO starts at 0 within each section; durations include a clean silent tail.
 
 export const m1Se: ModuleSectionConfig = {
+  look: "2027",
   id: "M1-SE",
   moduleNumber: "02",
   title: "Brand Voice",
@@ -75,6 +76,7 @@ export const m1Se: ModuleSectionConfig = {
 const sfB = 68;
 
 export const m1Sf: ModuleSectionConfig = {
+  look: "2027",
   id: "M1-SF",
   moduleNumber: "03",
   title: "Nurture Sequences",
@@ -194,6 +196,7 @@ export const m1Sf: ModuleSectionConfig = {
 const sgB = 97.5;
 
 export const m1Sg: ModuleSectionConfig = {
+  look: "2027",
   id: "M1-SG",
   moduleNumber: "04",
   title: "Brochure Analyser",
@@ -321,6 +324,7 @@ export const m1Sg: ModuleSectionConfig = {
 // M1-SH Website Analyser: single VO covering S01 through the close + the
 // Competitor Intel teaser. Audio trimmed at 179.4s (hallucination tail).
 export const m1Sh: ModuleSectionConfig = {
+  look: "2027",
   id: "M1-SH",
   moduleNumber: "05",
   title: "Website Analyser",
@@ -463,6 +467,7 @@ export const m1Sh: ModuleSectionConfig = {
 // M1-SI Competitor Intelligence - the VO also carries the M1-SJ end card ("the
 // intelligence behind every booking"). The 2027 cut drops the T1 transition.
 export const m1Si: ModuleSectionConfig = {
+  look: "2027",
   id: "M1-SI",
   moduleNumber: "06",
   title: "Competitor Intelligence",
@@ -585,9 +590,9 @@ export const m1Si: ModuleSectionConfig = {
       mode: "full",
       logo: "brand/venuebot-logo-agave.png",
       lines: [
-        {text: "Included free with CRM Unlimited.", at: 122.9, variant: "serif-italic"},
-        {text: "Book an Enquiry Review", at: 124.3, variant: "caps", space: 56},
-        {text: "venuebot.io/book-a-demo", at: 125.5, variant: "serif-italic", space: 18},
+        {text: "Free with CRM Unlimited", at: 122.9, variant: "chip", space: 8},
+        {text: "Book an Enquiry Review", at: 124.3, variant: "button", space: 40},
+        {text: "venuebot.io/book-a-demo", at: 125.5, variant: "mono", space: 22},
       ],
     },
   ],
